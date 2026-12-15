@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DonaTereApp.Views.MovilInicioView">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="12">
+
+            <Label Style="{StaticResource Titulo}" Text="Inicio" />
+            <Label Style="{StaticResource Texto}" Text="{Binding FechaHoy}" />
+
+            <Border Style="{StaticResource Tarjeta}" Padding="14">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Pedidos hoy" Style="{StaticResource Etiqueta}" />
+                        <Label Text="{Binding PedidosHoy}" Style="{StaticResource Cifra}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label Text="Pendientes" Style="{StaticResource Etiqueta}" />
+                        <Label Text="{Binding Pendientes}" Style="{StaticResource Cifra}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Tarjeta}" Padding="14">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{Binding MesTexto, StringFormat='Ventas de {0}'}" Style="{StaticResource Etiqueta}" />
+                    <Label Text="{Binding VentasMes, StringFormat='{0:C}'}" Style="{StaticResource Cifra}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Style="{StaticResource Subtitulo}" Text="Próximas entregas" Margin="0,6,0,0" />
+
+            <Label Style="{StaticResource Error}" Text="{Binding Mensaje}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Proximas}" Spacing="8">
+                <BindableLayout.EmptyView>
+                    <Label Style="{StaticResource Texto}" Text="No hay entregas en los próximos días." />
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Tarjeta}" Padding="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding FechaEntrega, StringFormat='Entrega {0:dd/MM/yyyy}'}" FontFamily="OpenSansSemibold" TextColor="#285440" />
+                                <Label Text="{Binding NombreCliente}" FontSize="16" FontFamily="OpenSansSemibold" TextColor="#212121" />
+                                <Label Text="{Binding ResumenProductos}" Style="{StaticResource Texto}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

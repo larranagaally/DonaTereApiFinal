@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DonaTereApp.Views.MovilPedidosView">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <Label Style="{StaticResource Titulo}" Text="{Binding Titulo}" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8,0,4">
+            <Button Text="Hoy" Command="{Binding HoyCommand}" Style="{StaticResource BotonPrimario}" FontSize="18" HeightRequest="52" />
+            <Button Grid.Column="1" Text="Mañana" Command="{Binding MananaCommand}" Style="{StaticResource BotonOscuro}" FontSize="18" HeightRequest="52" />
+        </Grid>
+
+        <Label Grid.Row="2" Style="{StaticResource Error}" Text="{Binding Mensaje}" />
+
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Pedidos}" Margin="0,8,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Tarjeta}" Margin="0,0,0,10" Padding="14">
+                        <Grid>
+                            <VerticalStackLayout Spacing="3">
+                                <Label Text="{Binding NombreCliente}" FontFamily="OpenSansSemibold" FontSize="17" TextColor="#212121" />
+                                <Label Text="{Binding ResumenProductos}" Style="{StaticResource Texto}" />
+                                <Label Text="{Binding Total, StringFormat='Total: {0:C}'}" FontSize="15" TextColor="#285440" />
+                                <Label Text="{Binding PagoTexto, StringFormat='Pago: {0}'}" Style="{StaticResource Texto}" />
+                            </VerticalStackLayout>
+                            <Button Command="{Binding Source={RelativeSource AncestorType={x:Type ContentView}}, Path=BindingContext.AbrirCommand}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentView>

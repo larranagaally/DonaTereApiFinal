@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DonaTereApp.Views.ReportesView">
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <Label Style="{StaticResource Titulo}" Text="Reportes" />
+
+        <FlexLayout Grid.Row="1" Wrap="Wrap" Margin="0,15">
+            <Button Text="Qué cocinar" Command="{Binding VerQueCocinarCommand}" Style="{StaticResource BotonPrimario}" Margin="0,0,8,8" />
+            <Button Text="Productos más pedidos" Command="{Binding VerMasPedidosCommand}" Style="{StaticResource BotonPrimario}" Margin="0,0,8,8" />
+            <Button Text="Ventas del mes" Command="{Binding VerVentasMesCommand}" Style="{StaticResource BotonPrimario}" Margin="0,0,8,8" />
+        </FlexLayout>
+
+        <Label Grid.Row="2" Style="{StaticResource Error}" Text="{Binding Mensaje}" Margin="0,0,0,8" />
+
+        <ScrollView Grid.Row="3">
+            <Grid>
+
+                <!-- Qué cocinar: pedidos pendientes de un día y piezas a preparar -->
+                <VerticalStackLayout Spacing="15" IsVisible="{Binding EsQueCocinar}">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Style="{StaticResource Etiqueta}" Text="Fecha de entrega:" VerticalOptions="Center" />
+                        <DatePicker Date="{Binding FechaCocina, Mode=TwoWay}" Format="dd/MM/yyyy" WidthRequest="180" />
+                    </HorizontalStackLayout>
+
+                    <Label Style="{StaticResource Subtitulo}" Text="Piezas a preparar" />
+                    <Border Style="{StaticResource Tarjeta}" VerticalOptions="Start">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Produccion}" Spacing="10">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <Label Text="{Binding NombreProducto}" TextColor="#212121" />
+                                        <Label Grid.Column="1" Text="{Binding Piezas}" FontFamily="OpenSansSemibold" TextColor="#39765B" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Style="{StaticResource Subtitulo}" Text="Pedidos del día" />
+                    <Border Style="{StaticResource Tarjeta}" VerticalOptions="Start">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Pendientes}" Spacing="10">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Cliente}" FontFamily="OpenSansSemibold" TextColor="#212121" />
+                                        <Label Text="{Binding Resumen}" Style="{StaticResource Texto}" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Productos más pedidos -->
+                <Border Style="{StaticResource Tarjeta}" IsVisible="{Binding EsMasPedidos}" VerticalOptions="Start">
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding MasPedidos}" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Label Text="{Binding NombreProducto}" TextColor="#212121" />
+                                    <Label Grid.Column="1" Text="{Binding TotalPiezasVendidas, StringFormat='{0} pzas'}"
+                                           FontFamily="OpenSansSemibold" TextColor="#39765B" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Ventas del mes -->
+                <VerticalStackLayout Spacing="20" IsVisible="{Binding EsVentasMes}">
+                    <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Center" Direction="Row">
+                        <Button Text="← Mes anterior" Command="{Binding MesAnteriorCommand}" Style="{StaticResource BotonOscuro}" />
+                        <Label Text="{Binding MesTexto}" Style="{StaticResource Subtitulo}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Button Text="Mes siguiente →" Command="{Binding MesSiguienteCommand}" Style="{StaticResource BotonOscuro}" />
+                    </FlexLayout>
+
+                    <Border Style="{StaticResource Tarjeta}" BackgroundColor="#F5F7F5">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Style="{StaticResource Texto}" Text="Total vendido en el mes" />
+                            <Label Style="{StaticResource Cifra}" Text="{Binding VentasMes, StringFormat='{0:C}'}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+            </Grid>
+        </ScrollView>
+
+    </Grid>
+</ContentView>

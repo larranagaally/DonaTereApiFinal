@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DonaTereApp.Views.AgregarClienteView">
+    <ScrollView>
+        <VerticalStackLayout Padding="25" MaximumWidthRequest="500" HorizontalOptions="Start" Spacing="0">
+
+            <Label Text="{Binding Titulo}" FontSize="26" Style="{StaticResource Titulo}" Margin="0,0,0,25" />
+
+            <Label Style="{StaticResource Etiqueta}" Text="Nombre completo:" />
+            <Entry Style="{StaticResource CampoTexto}" Text="{Binding Nombre, Mode=TwoWay}" Margin="0,5,0,15" />
+
+            <Label Style="{StaticResource Etiqueta}" Text="Teléfono:" />
+            <Entry Style="{StaticResource CampoTexto}" Text="{Binding Telefono, Mode=TwoWay}" Keyboard="Telephone" Margin="0,5,0,15" />
+
+            <Label Style="{StaticResource Error}" Text="{Binding Mensaje}" Margin="0,0,0,10" />
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button Text="Guardar" Command="{Binding GuardarCommand}" Style="{StaticResource BotonPrimario}" WidthRequest="150" />
+                <Button Text="Cancelar" Command="{Binding VolverCommand}" Style="{StaticResource BotonOscuro}" WidthRequest="150" />
+                <Button Text="Inactivar" Command="{Binding DarDeBajaCommand}" IsVisible="{Binding EsEdicion}" Style="{StaticResource BotonPeligro}" WidthRequest="150" />
+                <Button Text="Eliminar" Command="{Binding EliminarCommand}" IsVisible="{Binding EsEdicion}" Style="{StaticResource BotonPeligro}" WidthRequest="150" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

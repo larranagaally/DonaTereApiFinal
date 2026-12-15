@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DonaTereApp.MainPage"
+             BackgroundColor="#F5F7F5">
+
+    <Grid>
+
+        <Grid x:Name="VistaMovil" RowDefinitions="Auto,*" IsVisible="False">
+
+            <Border Grid.Row="0" BackgroundColor="#285440" Stroke="Transparent" Padding="4,6">
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <HorizontalStackLayout Spacing="4" HorizontalOptions="Center">
+
+                        <Grid WidthRequest="72" HeightRequest="60">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                                <Image Source="home.png" WidthRequest="22" HeightRequest="22" HorizontalOptions="Center" />
+                                <Label Text="Inicio" FontSize="11" TextColor="White" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                            <Button CommandParameter="MovilInicio" Clicked="OnNavClicked"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+
+                        <Grid WidthRequest="72" HeightRequest="60">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                                <Image Source="cart.png" WidthRequest="22" HeightRequest="22" HorizontalOptions="Center" />
+                                <Label Text="Pedidos" FontSize="11" TextColor="White" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                            <Button CommandParameter="MovilPedidos" Clicked="OnNavClicked"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+
+                        <Grid WidthRequest="72" HeightRequest="60">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                                <Image Source="food.png" WidthRequest="22" HeightRequest="22" HorizontalOptions="Center" />
+                                <Label Text="Productos" FontSize="11" TextColor="White" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                            <Button CommandParameter="MovilProductos" Clicked="OnNavClicked"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+
+                        <Grid WidthRequest="72" HeightRequest="60">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                                <Image Source="stats.png" WidthRequest="22" HeightRequest="22" HorizontalOptions="Center" />
+                                <Label Text="Reportes" FontSize="11" TextColor="White" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                            <Button CommandParameter="Reportes" Clicked="OnNavClicked"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+
+                    </HorizontalStackLayout>
+                </ScrollView>
+            </Border>
+
+            <Border Grid.Row="1" BackgroundColor="#F5F7F5" Stroke="Transparent" Padding="12">
+                <Grid x:Name="ContenidoMovil" />
+            </Border>
+        </Grid>
+
+        <Grid x:Name="VistaEscritorio" ColumnDefinitions="220,*" ColumnSpacing="0" IsVisible="False">
+
+            <Border Grid.Column="0" BackgroundColor="#285440" Stroke="Transparent" Padding="12">
+                <ScrollView VerticalScrollBarVisibility="Never">
+                    <VerticalStackLayout Spacing="10">
+
+                        <VerticalStackLayout Margin="5,15,5,25" Spacing="5">
+                            <Label Text="DOÑA TERE" FontSize="25" FontFamily="OpenSansSemibold" TextColor="White" />
+                            <Label Text="Gestión del negocio" FontSize="13" TextColor="#D7E8DD" />
+                            <BoxView HeightRequest="1" Color="#D7E8DD" Margin="0,10,0,10" />
+                        </VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="35,*" HeightRequest="48">
+                            <Image Source="home.png" WidthRequest="20" HeightRequest="20"
+                                   VerticalOptions="Center" HorizontalOptions="Center" />
+                            <Label Grid.Column="1" Text="Inicio" FontSize="15" TextColor="White"
+                                   VerticalTextAlignment="Center" Margin="8,0,0,0" />
+                            <Button Grid.ColumnSpan="2" CommandParameter="Inicio" Clicked="OnNavClicked"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="35,*" HeightRequest="48">
+                            <Image Source="cart.png" WidthRequest="20" HeightRequest="20"
+                                   VerticalOptions="Center" HorizontalOptions="Center" />
+                            <Label Grid.Column="1" Text="Pedidos" FontSize="15" TextColor="White"
+                                   VerticalTextAlignment="Center" Margin="8,0,0,0" />
+                            <Button Grid.ColumnSpan="2" CommandParameter="Pedidos" Clicked="OnNavClicked"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="35,*" HeightRequest="48">
+                            <Image Source="food.png" WidthRequest="20" HeightRequest="20"
+                                   VerticalOptions="Center" HorizontalOptions="Center" />
+                            <Label Grid.Column="1" Text="Productos" FontSize="15" TextColor="White"
+                                   VerticalTextAlignment="Center" Margin="8,0,0,0" />
+                            <Button Grid.ColumnSpan="2" CommandParameter="Productos" Clicked="OnNavClicked"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="35,*" HeightRequest="48">
+                            <Image Source="user.png" WidthRequest="20" HeightRequest="20"
+                                   VerticalOptions="Center" HorizontalOptions="Center" />
+                            <Label Grid.Column="1" Text="Clientes" FontSize="15" TextColor="White"
+                                   VerticalTextAlignment="Center" Margin="8,0,0,0" />
+                            <Button Grid.ColumnSpan="2" CommandParameter="Clientes" Clicked="OnNavClicked"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="35,*" HeightRequest="48">
+                            <Image Source="cat.png" WidthRequest="20" HeightRequest="20"
+                                   VerticalOptions="Center" HorizontalOptions="Center" />
+                            <Label Grid.Column="1" Text="Categorías" FontSize="15" TextColor="White"
+                                   VerticalTextAlignment="Center" Margin="8,0,0,0" />
+                            <Button Grid.ColumnSpan="2" CommandParameter="Categorias" Clicked="OnNavClicked"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="35,*" HeightRequest="48">
+                            <Image Source="stats.png" WidthRequest="20" HeightRequest="20"
+                                   VerticalOptions="Center" HorizontalOptions="Center" />
+                            <Label Grid.Column="1" Text="Reportes" FontSize="15" TextColor="White"
+                                   VerticalTextAlignment="Center" Margin="8,0,0,0" />
+                            <Button Grid.ColumnSpan="2" CommandParameter="Reportes" Clicked="OnNavClicked"
+                                    BackgroundColor="Transparent" Text="" Padding="0" />
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="#F5F7F5" Stroke="Transparent" Padding="28">
+                <Grid x:Name="ContenidoEscritorio" />
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>

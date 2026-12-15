@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DonaTereApp.Views.InicioView">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <Label Style="{StaticResource Titulo}" Text="Inicio" />
+        <Label Grid.Row="1" Style="{StaticResource Texto}" Text="{Binding FechaHoy}" />
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="12" Margin="0,15">
+            <Border Style="{StaticResource Tarjeta}" Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Pedidos para hoy" Style="{StaticResource Etiqueta}" />
+                    <Label Text="{Binding PedidosHoy}" Style="{StaticResource Cifra}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Tarjeta}" Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Pedidos pendientes" Style="{StaticResource Etiqueta}" />
+                    <Label Text="{Binding Pendientes}" Style="{StaticResource Cifra}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Tarjeta}" Padding="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding MesTexto, StringFormat='Ventas de {0}'}" Style="{StaticResource Etiqueta}" />
+                    <Label Text="{Binding VentasMes, StringFormat='{0:C}'}" Style="{StaticResource Cifra}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="3" RowDefinitions="Auto,*">
+            <Label Style="{StaticResource Subtitulo}" Text="Próximas entregas (7 días)" Margin="0,0,0,8" />
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Proximas}">
+                <CollectionView.EmptyView>
+                    <Label Style="{StaticResource Texto}" Text="No hay entregas en los próximos días." />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Tarjeta}" Margin="0,0,0,8" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding NombreCliente}" FontFamily="OpenSansSemibold" FontSize="15" TextColor="#212121" />
+                                    <Label Text="{Binding ResumenProductos}" Style="{StaticResource Texto}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="2">
+                                    <Label Text="{Binding FechaEntrega, StringFormat='{0:dd/MM}'}" FontFamily="OpenSansSemibold" TextColor="#285440" HorizontalOptions="End" />
+                                    <Label Text="{Binding PagoTexto}" Style="{StaticResource Texto}" HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+    </Grid>
+</ContentView>

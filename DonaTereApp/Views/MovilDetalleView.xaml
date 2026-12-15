@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DonaTereApp.Views.MovilDetalleView">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="12">
+
+            <Label Style="{StaticResource Titulo}" Text="Detalle del pedido" />
+            <Label Style="{StaticResource Error}" Text="{Binding Mensaje}" />
+
+            <Border Style="{StaticResource Tarjeta}" Padding="14">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding NombreCliente}" FontSize="20" FontFamily="OpenSansSemibold" TextColor="#212121" />
+                    <Label Text="{Binding Telefono, StringFormat='Teléfono: {0}'}" FontSize="16" TextColor="#404040" />
+                    <Label Text="{Binding Pedido.FechaEntrega, StringFormat='Entrega: {0:dd/MM/yyyy}'}" FontSize="16" TextColor="#404040" />
+                    <Label Text="{Binding Pedido.Estado, StringFormat='Estado: {0}'}" FontSize="16" TextColor="#404040" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Tarjeta}" Padding="14">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Productos" Style="{StaticResource Subtitulo}" />
+                    <Label Text="{Binding Pedido.ResumenProductos}" FontSize="16" TextColor="#212121" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Tarjeta}" Padding="14">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding Pedido.Total, StringFormat='Total: {0:C}'}" FontSize="22" FontFamily="OpenSansSemibold" TextColor="#285440" />
+                    <Label Text="{Binding Pedido.PagoTexto, StringFormat='Pago: {0}'}" FontSize="16" TextColor="#404040" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="{Binding PagoBotonTexto}" Command="{Binding PagoCommand}"
+                    Style="{StaticResource BotonPrimario}" FontSize="18" HeightRequest="56" />
+            <Button Text="Marcar como entregado" Command="{Binding EntregadoCommand}"
+                    Style="{StaticResource BotonOscuro}" FontSize="18" HeightRequest="56" />
+            <Button Text="Volver" Command="{Binding VolverCommand}"
+                    BackgroundColor="#DFD8F7" TextColor="#285440" FontSize="18" HeightRequest="56" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>
